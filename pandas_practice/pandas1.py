@@ -28,9 +28,37 @@ print(df.isna().sum())
 print(df)
 
 # market count for the year 2006 using loc
-
 data = df.loc['2006'].groupby('market').count()
 print(data)
 
 print('\nfor the year 2006 and month may -> max quantity by market : ')
+# Below are two ways for above question :
+print(df.loc['2006-05'].groupby('market')['quantity'].count().max())
 print(df.loc['2006-05'].groupby('market')['quantity'].count().sort_values().iloc[-1])
+
+
+
+# Grouping and Aggregate
+print("\nGrouping with one column : ")
+data1 = df.groupby('market')['quantity'].agg(['sum','count','min','max','mean','median'])
+print(data1)
+
+print("\nGrouping with Two columns : ")
+data2 = df.groupby(['state','market'])['quantity'].agg(['sum','min','max'])
+print(data2)
+
+# SQL And Pandas Similarities :
+
+print('\nApplying Function !!!')
+''' Defining a Function '''
+def qty_greaterThen1000(quantity):
+    if quantity>1000:
+        return "YESS!!!"
+    else:
+        return "NOOO!!!"
+
+df['Sal>1000'] = df['quantity'].apply(qty_greaterThen1000)
+print(df)
+
+
+
